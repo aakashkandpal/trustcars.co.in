@@ -34,10 +34,10 @@ export function EnquiryForm({ carId, onSuccess }: EnquiryFormProps) {
         form.reset();
         onSuccess?.();
       },
-      onError: () => {
+      onError: (error) => {
         toast({
           title: "Error",
-          description: "Could not send enquiry. Please try again.",
+          description: error.message || "Could not send enquiry. Please try again.",
           variant: "destructive",
         });
       },

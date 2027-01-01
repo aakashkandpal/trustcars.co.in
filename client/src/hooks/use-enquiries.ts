@@ -1,40 +1,34 @@
 import { useMutation } from "@tanstack/react-query";
-import { api } from "@shared/routes";
 import type { InsertEnquiry } from "@shared/schema";
 
-// POST /api/enquiries
+const FORMSPREE_ENDPOINT = "https://formspree.io/f/xrpkdnpp";
+
 export function useCreateEnquiry() {
   return useMutation({
-    mutationFn: async (data: InsertEnquiry) => {
-      const res = await fetch(api.enquiries.create.path, {
-        method: api.enquiries.create.method,
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(data),
+    mutationFn: async ({ name, phone, message }: InsertEnquiry) => {
+      const response = await fetch(FORMSPREE_ENDPOINT, {
+        method: "POST",
+        headers: {
+          Accept: "application/json",
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ name, phone, message }),
       });
 
-      if (!res.ok) {
-        const errorBody = await res.json().catch(() => null);
+      const result = await response.json().catch(() => null);
+      if (!response.ok) {
+        const formspreeMessage =
+          result && typeof result === "object" && "errors" in result && Array.isArray(result.errors)
+            ? result.errors
+                .map((error: { message?: unknown }) => error.message)
+                .filter((message: unknown): message is string => typeof message === "string")
+                .join(" ")
+            : "";
 
-        if (res.status === 400) {
-          const parsedError = api.enquiries.create.responses[400].safeParse(errorBody);
-          if (parsedError.success) {
-            throw new Error(parsedError.data.message);
-          }
-          throw new Error("Please check your enquiry details and try again.");
-        }
-
-        const message =
-          errorBody &&
-          typeof errorBody === "object" &&
-          "message" in errorBody &&
-          typeof errorBody.message === "string"
-            ? errorBody.message
-            : "Could not send enquiry right now. Please try again.";
-
-        throw new Error(message);
+        throw new Error(formspreeMessage || "Could not send enquiry right now. Please try again.");
       }
 
-      return api.enquiries.create.responses[201].parse(await res.json());
+      return result;
     },
   });
 }
