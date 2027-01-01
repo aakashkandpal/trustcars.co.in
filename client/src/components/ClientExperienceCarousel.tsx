@@ -84,12 +84,14 @@ export function ClientExperienceCarousel() {
                 style={{ objectPosition: card.imagePosition }}
               />
               <div className="absolute h-52 w-52 rounded-full border border-primary/25 bg-primary/5 sm:h-64 sm:w-64" />
-              <img
-                src={card.imageUrl}
-                alt={`${card.name} with their car`}
-                className="relative z-10 h-48 w-48 rounded-full object-cover shadow-xl ring-4 ring-primary/35 sm:h-60 sm:w-60"
-                style={{ objectPosition: card.imagePosition }}
-              />
+              <div className="relative z-10 h-48 w-48 overflow-hidden rounded-full shadow-xl ring-4 ring-primary/35 sm:h-60 sm:w-60">
+                <img
+                  src={card.imageUrl}
+                  alt={`${card.name} with their car`}
+                  className="absolute inset-0 h-full w-full max-w-none -translate-x-[3%] scale-[1.12] object-cover"
+                  style={{ objectPosition: card.imagePosition }}
+                />
+              </div>
             </div>
             <div className="p-5">
               <p className="mb-2 text-sm leading-relaxed text-muted-foreground">{card.review}</p>

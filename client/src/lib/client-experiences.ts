@@ -13,6 +13,6 @@ export const clientExperienceCards: ClientExperienceCard[] = [
     review:
       "Smooth, transparent deal, Hassle-free handover on my Honda City great experience with TrustCars.",
     imageUrl: "/images/client-experiences/rahul-chauhan.jpeg",
-    imagePosition: "center 24%",
+    imagePosition: "center 6%",
   },
 ];
