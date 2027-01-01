@@ -75,23 +75,13 @@ export function ClientExperienceCarousel() {
             key={card.id}
             className="w-[min(88vw,360px)] shrink-0 snap-start overflow-hidden rounded-2xl border border-white/10 bg-card shadow-lg"
           >
-            <div className="relative flex aspect-[4/3] items-center justify-center overflow-hidden bg-primary/5">
+            <div className="aspect-square overflow-hidden bg-white/5">
               <img
                 src={card.imageUrl}
-                alt=""
-                aria-hidden="true"
-                className="absolute inset-0 h-full w-full scale-110 object-cover opacity-45 blur-2xl"
+                alt={`${card.name} with their car`}
+                className="h-full w-full object-cover"
                 style={{ objectPosition: card.imagePosition }}
               />
-              <div className="absolute h-52 w-52 rounded-full border border-primary/25 bg-primary/5 sm:h-64 sm:w-64" />
-              <div className="relative z-10 h-48 w-48 overflow-hidden rounded-full shadow-xl ring-4 ring-primary/35 sm:h-60 sm:w-60">
-                <img
-                  src={card.imageUrl}
-                  alt={`${card.name} with their car`}
-                  className="absolute inset-0 h-full w-full max-w-none -translate-x-[3%] scale-[1.12] object-cover"
-                  style={{ objectPosition: card.imagePosition }}
-                />
-              </div>
             </div>
             <div className="p-5">
               <p className="mb-2 text-sm leading-relaxed text-muted-foreground">{card.review}</p>
