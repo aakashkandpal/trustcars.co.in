@@ -34,7 +34,7 @@ export const clientExperienceCards: ClientExperienceCard[] = [
     id: "dheeraj-wal",
     name: "~Dheeraj Wal",
     review:
-      "Spot-on pickup right from my society, proper RC handover, and zero stress scrapping my old car with TrustCars. I highly recommend them for their impeccable service.",
+      "Spot on pickup right from my society, proper RC handover, and zero stress scrapping my old car with TrustCars. I highly recommend them for their impeccable service.",
     imageUrl: "/images/client-experiences/dheeraj-wal.jpeg",
     imagePosition: "center 24%",
   },
@@ -42,7 +42,7 @@ export const clientExperienceCards: ClientExperienceCard[] = [
     id: "geeta-jain",
     name: "~Geeta Jain",
     review:
-      "Effortless service from start to finish—TrustCars made scrapping my old car super easy and transparent, and offered a really good value for it.",
+      "Effortless service from start to finish. TrustCars made scrapping my old car super easy and transparent, and offered a really good value for it.",
     imageUrl: "/images/client-experiences/geeta-jain.jpeg",
     imagePosition: "center 24%",
   },
