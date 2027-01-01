@@ -54,4 +54,12 @@ export const clientExperienceCards: ClientExperienceCard[] = [
     imageUrl: "/images/client-experiences/pradeep-kumar.jpeg",
     imagePosition: "center 24%",
   },
+  {
+    id: "rajesh-singh",
+    name: "~Rajesh Singh",
+    review:
+      "Was putting off scrapping my old Alto because I dreaded the paperwork TrustCars wrapped up the whole thing in a single visit genuinely impressed.",
+    imageUrl: "/images/client-experiences/rajesh-singh.jpeg",
+    imagePosition: "center 24%",
+  },
 ];
