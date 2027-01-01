@@ -1,17 +1,16 @@
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { CarCard } from "@/components/CarCard";
+import { ClientExperienceCarousel } from "@/components/ClientExperienceCarousel";
 import { useCars } from "@/hooks/use-cars";
-import { useTestimonials } from "@/hooks/use-testimonials";
 import { motion } from "framer-motion";
-import { BadgeCheck, Banknote, Truck, ArrowRight, Star } from "lucide-react";
+import { BadgeCheck, Banknote, Truck, ArrowRight } from "lucide-react";
 import { Link } from "wouter";
 import dealershipImage from "@assets/generated_images/real_indian_dealership_interior_with_two_premium_cars.png";
 import { applyFeaturedOverrides, manualCollectionCars } from "@/lib/cars-config";
 
 export default function Home() {
   const { data: cars, isLoading: carsLoading } = useCars();
-  const { data: testimonials, isLoading: testimonialsLoading } = useTestimonials();
 
   // Always show 6 preview cards (fallbacks from manual cards if API returns fewer).
   const previewSeedCars = [
@@ -19,7 +18,6 @@ export default function Home() {
     ...manualCollectionCars.map((car, i) => ({ ...car, id: 9000 + i })),
   ].slice(0, 6);
   const featuredCars = applyFeaturedOverrides(previewSeedCars);
-  const featuredTestimonials = testimonials?.slice(0, 3);
 
   return (
     <div className="min-h-screen flex flex-col">
@@ -147,45 +145,7 @@ export default function Home() {
           )}
 
           <div className="mt-16">
-            <h3 className="text-3xl font-display font-bold text-white mb-8">Client Experiences</h3>
-            <div className="space-y-6">
-              {testimonialsLoading ? (
-                [1, 2, 3].map((i) => (
-                  <div key={i} className="h-52 bg-white/5 rounded-3xl animate-pulse" />
-                ))
-              ) : (
-                featuredTestimonials?.map((t, i) => (
-                  <motion.div
-                    key={t.id}
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: i * 0.08 }}
-                    className="bg-white/[0.07] border border-white/10 p-8 rounded-3xl hover:bg-white/[0.1] transition-colors"
-                  >
-                    <div className="flex gap-1 mb-5">
-                      {[...Array(t.rating)].map((_, i) => (
-                        <Star key={i} className="w-4 h-4 fill-primary text-primary" />
-                      ))}
-                    </div>
-                    <p className="text-gray-300 mb-6 italic text-lg leading-relaxed">"{t.content}"</p>
-                    <div className="flex items-center gap-4">
-                      {t.avatarUrl ? (
-                        <img src={t.avatarUrl} alt={t.name} className="w-12 h-12 rounded-full object-cover" />
-                      ) : (
-                        <div className="w-12 h-12 rounded-full bg-primary/20 flex items-center justify-center text-primary font-bold">
-                          {t.name[0]}
-                        </div>
-                      )}
-                      <div>
-                        <h4 className="text-white font-bold text-2xl">{t.name}</h4>
-                        <p className="text-xs text-muted-foreground uppercase tracking-[0.2em]">{t.role}</p>
-                      </div>
-                    </div>
-                  </motion.div>
-                ))
-              )}
-            </div>
+            <ClientExperienceCarousel />
           </div>
 
           <div className="mt-10 sm:hidden">
