@@ -30,4 +30,12 @@ export const clientExperienceCards: ClientExperienceCard[] = [
     imageUrl: "/images/client-experiences/cj-singh.jpeg",
     imagePosition: "center 24%",
   },
+  {
+    id: "dheeraj-wal",
+    name: "~Dheeraj Wal",
+    review:
+      "Spot-on pickup right from my society, proper RC handover, and zero stress scrapping my old car with TrustCars. I highly recommend them for their impeccable service.",
+    imageUrl: "/images/client-experiences/dheeraj-wal.jpeg",
+    imagePosition: "center 24%",
+  },
 ];
