@@ -83,9 +83,9 @@ export function ClientExperienceCarousel() {
                 style={{ objectPosition: card.imagePosition }}
               />
             </div>
-            <div className="flex min-h-48 flex-col p-5">
-              <p className="mb-5 text-base leading-relaxed text-muted-foreground">{card.review}</p>
-              <h4 className="mt-auto text-xl font-bold text-white">{card.name}</h4>
+            <div className="p-5">
+              <h4 className="mb-2 text-xl font-bold text-white">{card.name}</h4>
+              <p className="text-base leading-relaxed text-muted-foreground">{card.review}</p>
             </div>
           </article>
         ))}
