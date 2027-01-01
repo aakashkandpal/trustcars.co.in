@@ -38,4 +38,12 @@ export const clientExperienceCards: ClientExperienceCard[] = [
     imageUrl: "/images/client-experiences/dheeraj-wal.jpeg",
     imagePosition: "center 24%",
   },
+  {
+    id: "geeta-jain",
+    name: "~Geeta Jain",
+    review:
+      "Effortless service from start to finish—TrustCars made scrapping my old car super easy and transparent, and offered a really good value for it.",
+    imageUrl: "/images/client-experiences/geeta-jain.jpeg",
+    imagePosition: "center 24%",
+  },
 ];
