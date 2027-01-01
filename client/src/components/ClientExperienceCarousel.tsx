@@ -75,18 +75,25 @@ export function ClientExperienceCarousel() {
             key={card.id}
             className="w-[min(88vw,360px)] shrink-0 snap-start overflow-hidden rounded-2xl border border-white/10 bg-card shadow-lg"
           >
-            <div className="relative flex aspect-[16/10] items-center justify-center overflow-hidden bg-primary/5">
-              <div aria-hidden="true" className="absolute h-44 w-44 rounded-full border border-primary/25 bg-primary/5 sm:h-52 sm:w-52" />
+            <div className="relative flex aspect-[4/3] items-center justify-center overflow-hidden bg-primary/5">
+              <img
+                src={card.imageUrl}
+                alt=""
+                aria-hidden="true"
+                className="absolute inset-0 h-full w-full scale-110 object-cover opacity-45 blur-2xl"
+                style={{ objectPosition: card.imagePosition }}
+              />
+              <div className="absolute h-52 w-52 rounded-full border border-primary/25 bg-primary/5 sm:h-64 sm:w-64" />
               <img
                 src={card.imageUrl}
                 alt={`${card.name} with their car`}
-                className="relative h-40 w-40 rounded-full object-cover shadow-xl ring-4 ring-primary/35 sm:h-48 sm:w-48"
+                className="relative z-10 h-48 w-48 rounded-full object-cover shadow-xl ring-4 ring-primary/35 sm:h-60 sm:w-60"
                 style={{ objectPosition: card.imagePosition }}
               />
             </div>
             <div className="p-5">
-              <h4 className="mb-2 text-xl font-bold text-white">{card.name}</h4>
-              <p className="text-base leading-relaxed text-muted-foreground">{card.review}</p>
+              <p className="mb-2 text-sm leading-relaxed text-muted-foreground">{card.review}</p>
+              <h4 className="text-xl font-bold text-white">{card.name}</h4>
             </div>
           </article>
         ))}
