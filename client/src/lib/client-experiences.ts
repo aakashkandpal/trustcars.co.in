@@ -22,4 +22,12 @@ export const clientExperienceCards: ClientExperienceCard[] = [
     imageUrl: "/images/client-experiences/umar.jpeg",
     imagePosition: "center 24%",
   },
+  {
+    id: "cj-singh",
+    name: "~C.J. Singh",
+    review:
+      "Amazed by the service these boys provide, handled all the scrapping paperwork and pickup for my Honda City right at home, so I didn't have to step out once.",
+    imageUrl: "/images/client-experiences/cj-singh.jpeg",
+    imagePosition: "center 24%",
+  },
 ];
