@@ -55,6 +55,7 @@ export function applyFeaturedOverrides(cars: Car[]): Car[] {
         transmission: "Automatic",
         description: "Well-maintained Honda City 2018 model with clean interior and smooth drive.",
         imageUrls: box2Images.length > 0 ? box2Images : car.imageUrls,
+        isSold: true,
       };
     }
 

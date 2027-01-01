@@ -72,8 +72,8 @@ export function CarCard({ car }: CarCardProps) {
         )}
 
         {car.isSold && (
-          <div className="absolute top-4 right-4 bg-red-600 text-white px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider shadow-lg">
-            Sold Out
+          <div className="absolute top-3 right-3 bg-red-600 text-white px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider shadow-lg">
+            Sold
           </div>
         )}
         
@@ -90,17 +90,17 @@ export function CarCard({ car }: CarCardProps) {
       {/* Details */}
       <div className="p-5 flex flex-col flex-grow">
         <div className="grid grid-cols-3 gap-2 mb-4 text-xs text-muted-foreground">
-          <div className="flex flex-col items-center gap-1 p-2 rounded-lg bg-white/5">
+          <div className="flex min-h-[4.25rem] flex-col items-center justify-center gap-1 p-2 rounded-lg bg-white/5">
             <Calendar className="w-4 h-4 text-primary" />
-            <span>{car.year}</span>
+            <span className="w-full text-center leading-tight break-words">{car.year}</span>
           </div>
-          <div className="flex flex-col items-center gap-1 p-2 rounded-lg bg-white/5">
+          <div className="flex min-h-[4.25rem] flex-col items-center justify-center gap-1 p-2 rounded-lg bg-white/5">
             <Fuel className="w-4 h-4 text-primary" />
-            <span>{car.fuelType}</span>
+            <span className="w-full text-center leading-tight break-words">{car.fuelType}</span>
           </div>
-          <div className="flex flex-col items-center gap-1 p-2 rounded-lg bg-white/5">
+          <div className="flex min-h-[4.25rem] flex-col items-center justify-center gap-1 p-2 rounded-lg bg-white/5">
             <Gauge className="w-4 h-4 text-primary" />
-            <span>{car.mileage.toLocaleString()} km</span>
+            <span className="w-full text-center leading-tight break-words">{car.mileage.toLocaleString()} km</span>
           </div>
         </div>
         
