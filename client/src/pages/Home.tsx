@@ -148,13 +148,6 @@ export default function Home() {
             <ClientExperienceCarousel />
           </div>
 
-          <div className="mt-10 sm:hidden">
-            <Link href="/collection">
-              <button className="px-6 py-3 border border-primary text-primary rounded-xl font-semibold hover:bg-primary hover:text-background transition-colors w-full">
-                Full Collection
-              </button>
-            </Link>
-          </div>
         </div>
       </section>
 
