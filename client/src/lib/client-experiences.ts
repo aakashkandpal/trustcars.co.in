@@ -15,4 +15,11 @@ export const clientExperienceCards: ClientExperienceCard[] = [
     imageUrl: "/images/client-experiences/rahul-chauhan.jpeg",
     imagePosition: "center 24%",
   },
+  {
+    id: "umar",
+    name: "~Umar",
+    review: "Clean car, honest pricing, easy handover overall a very great experience.",
+    imageUrl: "/images/client-experiences/umar.jpeg",
+    imagePosition: "center 24%",
+  },
 ];
