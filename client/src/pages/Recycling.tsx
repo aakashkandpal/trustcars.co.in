@@ -58,10 +58,11 @@ export default function Recycling() {
             >
               <Phone className="w-5 h-5" /> Call Now — Free Pickup
             </a>
-            <Link href="/contact">
-              <button className="flex items-center justify-center gap-2 border border-green-500/50 text-green-400 hover:bg-green-500/10 font-semibold px-8 py-4 rounded-full transition-all duration-300 text-lg">
-                Send Enquiry <ArrowRight className="w-5 h-5" />
-              </button>
+            <Link
+              href="/contact"
+              className="self-center inline-flex items-center justify-center gap-2 border border-green-500/50 text-green-400 hover:bg-green-500/10 font-semibold px-8 py-4 rounded-full transition-all duration-300 text-lg"
+            >
+              Send Enquiry <ArrowRight className="w-5 h-5" />
             </Link>
           </motion.div>
         </div>
