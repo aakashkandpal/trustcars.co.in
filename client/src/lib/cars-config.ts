@@ -116,6 +116,7 @@ export function applyFeaturedOverrides(cars: Car[]): Car[] {
         transmission: "Manual",
         description: "Hyundai Elite i20 with practical features, easy city handling and dependable performance.",
         imageUrls: box6Images.length > 0 ? box6Images : car.imageUrls,
+        isSold: true,
       };
     }
 
@@ -149,7 +150,7 @@ export const manualCollectionCars: Car[] = [
     transmission: "Automatic",
     imageUrls: box8Images,
     description: "A reliable low budget entry level hatchback.",
-    isSold: false,
+    isSold: true,
   },
   {
     id: 1003,
@@ -175,7 +176,7 @@ export const manualCollectionCars: Car[] = [
     transmission: "Manual",
     imageUrls: box10Images,
     description: "A reliable engine with no flaws for an entry level hatchback, verified with all service records.",
-    isSold: false,
+    isSold: true,
   },
   {
     id: 1005,
