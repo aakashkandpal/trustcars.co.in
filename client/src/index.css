@@ -80,3 +80,27 @@
 .glass-card {
   @apply bg-card/60 backdrop-blur-sm border border-white/5 hover:border-primary/50 transition-all duration-300;
 }
+
+@keyframes client-experience-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.client-experience-track {
+  animation: client-experience-marquee 58s linear infinite;
+}
+
+.client-experience-viewport:hover .client-experience-track,
+.client-experience-viewport:focus-within .client-experience-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .client-experience-viewport {
+    overflow-x: auto;
+  }
+
+  .client-experience-track {
+    animation: none;
+  }
+}
